@@ -12,6 +12,7 @@ A collection of standalone projects for practicing JavaScript/TypeScript framewo
 - **redux-movie-store/** — Early/abandoned scaffold for the movie store app (build cache only, superseded by `redux-legacy` and `redux-rtk`).
 - **redux-rtk/** — Next.js movie store app using Redux Toolkit, the RTK counterpart to `redux-legacy`.
 - **redux-rtk-essentials/** — Create React App project for practicing Redux Toolkit fundamentals with React Testing Library.
+- **social-app-redux/** — Social media app built with Redux for state management, demonstrating Redux patterns and best practices.
 - **simple-express/** — Minimal Express REST API using lowdb for storage, with Docker support.
 - **ts-advanced-concepts/** — TypeScript exercises covering advanced type-system features (records, tuples, conditional types, classes).
 - **valpay-challenge/** — Serverless (AWS Lambda + API Gateway + DynamoDB) technical interview solution, deployed via AWS SAM.
@@ -52,6 +53,7 @@ javascript-practice/
 ├── redux-rtk-essentials/        # CRA + Redux Toolkit fundamentals
 │   ├── public/
 │   └── src/
+├── social-app-redux/             # Social media app (Redux state management)
 ├── simple-express/               # Minimal Express + lowdb API
 │   ├── db/
 │   ├── handlers/
@@ -73,4 +75,5 @@ javascript-practice/
     ├── geodistancer/             # Distance calculation service
     ├── locations/                # Locations service
     └── ui/                        # React + Apollo client UI
+
 ```
