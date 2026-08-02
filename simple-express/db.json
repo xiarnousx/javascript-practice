@@ -1,0 +1,22 @@
+{
+  "users": [
+    {
+      "id": "d74c0415-9825-4797-b2c5-cf6cf8c22bc6",
+      "name": "Ihab Akram Arnous",
+      "age": 46
+    },
+    {
+      "id": "6c87b173-775a-406b-bf81-cae0b2fba5fd",
+      "name": "Abass Kassem",
+      "age": 46
+    }
+  ],
+  "locations": [
+    {
+      "id": "892b54b0-6731-4ef3-a205-b1a183dc74a6",
+      "lat": 35,
+      "lng": 35,
+      "userId": "d74c0415-9825-4797-b2c5-cf6cf8c22bc6"
+    }
+  ]
+}

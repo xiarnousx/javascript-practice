@@ -1,0 +1,15 @@
+/**
+    This still work as styles["custom-button"] in jsx component
+**/
+button.custom-button {
+  background-color: purple;
+  border-color: purple;
+}
+
+/**
+    It is better to name classes in a javascript compatible names
+**/
+button.customButton {
+  background-color: purple;
+  border-color: purple;
+}

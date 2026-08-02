@@ -1,0 +1,22 @@
+# API folder
+api/node_modules/
+api/dist/
+api/.env
+api/.env.local
+
+# Web folder
+web/node_modules/
+web/dist/
+web/build/
+web/.env
+web/.env.local
+
+# Common
+.DS_Store
+*.log
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+.env
