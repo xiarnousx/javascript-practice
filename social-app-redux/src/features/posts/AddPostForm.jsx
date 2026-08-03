@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { selectAllUsers, selectUserById } from '../users/userSlice';
 import { postAdded, addNewPost } from './postsSlice';
 
 export const AddPostForm = () => {
@@ -10,7 +11,7 @@ export const AddPostForm = () => {
   const [userId, setUserId] = useState('');
   const [addRequestStatus, setAddRequestStatus] = useState('idle');
 
-  const users = useSelector((state) => state.users);
+  const users = useSelector(selectAllUsers);
 
   const onUserChanged = (e) => setUserId(e.target.value);
   const onTitleChanged = (e) => setTitle(e.target.value);

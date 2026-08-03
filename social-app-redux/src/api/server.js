@@ -276,7 +276,6 @@ const notificationTemplates = [
 function generateRandomNotifications(since, numNotifications, db) {
   const now = new Date()
   let pastDate
-
   if (since) {
     pastDate = parseISO(since)
   } else {
@@ -291,7 +290,7 @@ function generateRandomNotifications(since, numNotifications, db) {
     const template = randomFromArray(notificationTemplates)
     return {
       id: nanoid(),
-      date: faker.date.between(pastDate, now).toISOString(),
+      date: faker.date.between({ from: pastDate, to: now }).toISOString(),
       message: template,
       user: user.id,
     }
