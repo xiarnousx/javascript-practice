@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { useDispatch } from 'react-redux';
-import { nanoid } from '@reduxjs/toolkit';
+import { useDispatch, useSelector } from 'react-redux';
 import { postAdded } from './postsSlice';
 
 export const AddPostForm = () => {
@@ -8,15 +7,22 @@ export const AddPostForm = () => {
 
   const [title, setTitle] = useState('');
   const [content, setContent] = useState('');
+  const [userId, setUserId] = useState('');
 
+  const users = useSelector((state) => state.users);
+
+  const onUserChanged = (e) => setUserId(e.target.value);
   const onTitleChanged = (e) => setTitle(e.target.value);
   const onContentChanged = (e) => setContent(e.target.value);
 
+  const canSave = Boolean(title) && Boolean(content) && Boolean(userId);
+
   const onSavePostClicked = () => {
-    if (title && content) {
-      dispatch(postAdded({ id: nanoid(), title, content }));
+    if (title && content && userId) {
+      dispatch(postAdded({ title, content, userId }));
       setTitle('');
       setContent('');
+      setUserId('');
     }
   };
 
@@ -39,7 +45,16 @@ export const AddPostForm = () => {
           value={content}
           onChange={onContentChanged}
         />
-        <button type="button" onClick={onSavePostClicked}>
+        <label htmlFor="postAuthor">Author:</label>
+        <select id="postAuthor" value={userId} onChange={onUserChanged}>
+          <option value=""></option>
+          {users.map((user) => (
+            <option key={user.id} value={user.id}>
+              {user.name}
+            </option>
+          ))}
+        </select>
+        <button type="button" onClick={onSavePostClicked} disabled={!canSave}>
           Save Post
         </button>
       </form>

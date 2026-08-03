@@ -1,20 +1,64 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, nanoid } from '@reduxjs/toolkit';
 
 const initialState = [
-    {id: 1, title: 'First Post', content: 'Hello!'},
-    {id: 2, title: 'Second Post', content: 'More text'},
+    {id: 1, title: 'First Post', content: 'Hello!', date: '2021-01-01T12:00:00Z', user: '0', reactions: { thumbsUp: 0, hooray: 0, heart: 0, rocket: 0, eyes: 0 }},
+    {id: 2, title: 'Second Post', content: 'More text', date: '2022-01-02T12:00:00Z', user: '1', reactions: { thumbsUp: 0, hooray: 0, heart: 0, rocket: 0, eyes: 0 }},
 ];
 
 const postsSlice = createSlice({
     name: 'posts',
     initialState,
     reducers: {
-        postAdded(state, action) {
-            state.push(action.payload);
+        reactionAdded(state, action) {
+            const { postId, reaction } = action.payload;
+            const existingPost = state.find((post) => post.id == postId);
+            if (existingPost) {
+                if (!existingPost.reactions) {
+                    existingPost.reactions = {
+                        thumbsUp: 0,
+                        hooray: 0,
+                        heart: 0,
+                        rocket: 0,
+                        eyes: 0,
+                    };
+                }
+                existingPost.reactions[reaction]++;
+            }
+        },
+        postAdded: {
+            reducer(state, action) {
+                state.push(action.payload);
+            },
+            prepare({ title, content, userId }) {
+                return {
+                    payload: {
+                        id: nanoid(),
+                        title,
+                        content,
+                        user: userId,
+                        date: new Date().toISOString(),
+                        reactions: {
+                            thumbsUp: 0,
+                            hooray: 0,
+                            heart: 0,
+                            rocket: 0,
+                            eyes: 0,
+                        },
+                    },
+                };
+            },
+        },
+        postUpdated(state, action) {
+            const { id, title, content } = action.payload;
+            const existingPost = state.find((post) => post.id == id);
+            if (existingPost) {
+                existingPost.title = title;
+                existingPost.content = content;
+            }
         },
     },
 });
 
-export const { postAdded } = postsSlice.actions;
+export const { postAdded, postUpdated, reactionAdded } = postsSlice.actions;
 
 export default postsSlice.reducer;

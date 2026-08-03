@@ -4,6 +4,8 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { Navbar } from './app/Navbar'
 import { PostsList } from './features/posts/PostsList';
 import { AddPostForm } from './features/posts/AddPostForm';
+import { SinglePost } from './features/posts/SinglePost';
+import { EditPostForm } from './features/posts/EditPostForm';
 
 function App() {
   return (
@@ -20,6 +22,8 @@ function App() {
               </>
             }
           />
+          <Route path="/posts/:postId" element={<SinglePost />} />
+          <Route path="/editPost/:postId" element={<EditPostForm />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>
