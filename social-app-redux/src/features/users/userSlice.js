@@ -1,33 +1,29 @@
-import { createSlice, createAsyncThunk, createEntityAdapter } from '@reduxjs/toolkit'
+import { createSlice, createSelector, createAsyncThunk, createEntityAdapter } from '@reduxjs/toolkit'
 import { client } from '../../api/client';
+import { apiSlice } from '../../api/apiSlice';
 
-const usersAdapter = createEntityAdapter();
-const initialState = usersAdapter.getInitialState();
 
-export const fetchUsers = createAsyncThunk('users/fetchUsers', async () => {
-  const response = await client.get('/fakeApi/users')
-  return response.data
+
+export const extendedApiSlice = apiSlice.injectEndpoints({
+    endpoints: (builder) => ({
+        getUsers: builder.query({
+            query: () => '/users',
+        }),
+    }),
 });
 
-const usersSlice = createSlice({
-    name: 'users',
-    initialState,
-    reducers: {},
-    extraReducers(builder) {
-        builder
-        .addCase(fetchUsers.pending, (state, action) => {
-            // Optionally handle loading state
-        })
-        .addCase(fetchUsers.fulfilled, usersAdapter.setAll)
-        .addCase(fetchUsers.rejected, (state, action) => {
-            // Optionally handle error state
-        });
-    },
-});
+export const { useGetUsersQuery } = extendedApiSlice;
 
-export const {
-    selectAll: selectAllUsers,
-    selectById: selectUserById,
-} = usersAdapter.getSelectors((state) => state.users);
+const selectUsersResult = apiSlice.endpoints.getUsers.select();
 
-export default usersSlice.reducer;
+export const selectAllUsers = createSelector(
+  selectUsersResult,
+  (usersResult) => usersResult?.data ?? [] // normalized state object with ids & entities
+);
+
+export const selectUserById = createSelector(
+  selectAllUsers,
+  (state, userId) => userId,
+  (users, userId) => users.find(user => user.id == userId)
+);
+

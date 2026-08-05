@@ -3,15 +3,19 @@ import { useParams, Link } from "react-router-dom";
 import { PostAuthor } from "./PostAuthor";
 import { TimeAgo } from "./TimeAgo";
 import { ReactionButtons } from "./ReactionButtons";
-import { selectPostById } from "./postsSlice";
+import { Spinner } from "../../components/Spinner";
+import { useGetPostQuery } from "../../api/apiSlice";
 
 export const SinglePost = () => {
     const { postId } = useParams();
     
+    const { data: post, isLoading, isError } = useGetPostQuery(postId);
 
-    const post = useSelector((state) => selectPostById(state, postId));
+    if (isLoading) {
+        return <Spinner text="Loading post..." />;
+    }
 
-    if (!post) {
+    if (isError || !post) {
         return (
             <section>
                 <h2>Post not found!</h2>

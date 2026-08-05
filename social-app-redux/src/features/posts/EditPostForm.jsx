@@ -1,25 +1,23 @@
 import { useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
 import { useParams, useNavigate } from 'react-router-dom';
-import { postUpdated } from './postsSlice';
-import { selectPostById } from "./postsSlice";
+import { useGetPostQuery, useEditPostMutation } from '../../api/apiSlice';
 
 export const EditPostForm = () => {
     const { postId } = useParams();
-    const post = useSelector((state) => selectPostById(state, postId));
+
+    const { data: post } = useGetPostQuery(postId);
+    const [ postUpdated, { isLoading } ] = useEditPostMutation();
 
     const [title, setTitle] = useState(post.title);
     const [content, setContent] = useState(post.content);
-
-    const dispatch = useDispatch();
     const navigate = useNavigate();
 
     const onTitleChanged = (e) => setTitle(e.target.value);
     const onContentChanged = (e) => setContent(e.target.value);
 
-    const onSavePostClicked = () => {
+    const onSavePostClicked = async () => {
         if (title && content) {
-            dispatch(postUpdated({ id: postId, title, content }));
+            await postUpdated({ id: postId, title, content });
             navigate(`/posts/${postId}`);
         }
     };

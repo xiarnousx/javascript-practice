@@ -1,9 +1,8 @@
 import { useState } from 'react';
-import { useDispatch } from 'react-redux';
-import { reactionAdded } from './postsSlice';
+import { useAddReactionMutation } from '../../api/apiSlice';
 
 export const ReactionButtons = ({ post }) => {
-  const dispatch = useDispatch();
+  const [addReaction] = useAddReactionMutation();
 
   const reactionEmoji = {
     thumbsUp: '👍',
@@ -19,7 +18,9 @@ export const ReactionButtons = ({ post }) => {
         key={name}
         type="button"
         className="reaction-button muted-button"
-        onClick={() => dispatch(reactionAdded({ postId: post.id, reaction: name }))}>
+        onClick={() => {
+          addReaction({ postId: post.id, reaction: name });
+        }}>
         {emoji} {post.reactions[name] || 0}
       </button>
     );

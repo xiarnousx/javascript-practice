@@ -1,30 +1,38 @@
 import { useMemo } from 'react';
-import { useSelector } from 'react-redux';
+import { createSelector } from '@reduxjs/toolkit';
 import { Link, useParams } from 'react-router-dom';
-import { selectUserById } from './userSlice';
+import { useSelector } from 'react-redux';
 import { selectPostsByUser } from '../posts/postsSlice';
+import { useGetPostsQuery } from '../../api/apiSlice';
+import { selectUserById } from './userSlice';
 
 export const UserPage = () => {
-  const { userId } = useParams();
-  const user = useSelector((state) => selectUserById(state, userId));
-  // Use useMemo to create a memoized selector for posts by user
-  const selectPostsForUser = useMemo(() => selectPostsByUser(userId), [userId]);
-  // Use the memoized selector to get posts for the user
-  const postsForUser = useSelector(selectPostsForUser);
+    const { userId } = useParams();
 
-  if (!user) {
-    return (
-      <section>
-        <h2>User not found!</h2>
-      </section>
-    );
-  }
+    const user = useSelector((state) => selectUserById(state, userId));
 
-  const postTitles = postsForUser.map((post) => (
-    <li key={post.id}>
-      <Link to={`/posts/${post.id}`}>{post.title}</Link>
-    </li>
-  ));
+    // Using useMemo to create a memoized selector for posts by user
+    const selectPostsForUser = useMemo(() => {
+      return createSelector(
+        (res) => res.data,
+        (res, userId) => userId,
+        (data, userId) => data?.filter(post => post.user == userId) || []
+      );
+    }, [userId]);
+
+    // returning the posts for the specific user using the selectPostsForUser selector
+    const { postsForUser } = useGetPostsQuery(undefined, {
+      selectFromResult: (result) => ({
+        ...result,
+        postsForUser: selectPostsForUser(result, userId),
+      }),
+    });
+    
+    const postTitles = postsForUser.map((post) => (
+      <li key={post.id}>
+        <Link to={`/posts/${post.id}`}>{post.title}</Link>
+      </li>
+    ));
 
   return (
     <section>
