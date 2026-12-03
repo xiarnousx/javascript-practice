@@ -23,3 +23,4 @@
 ## Tips and Notes
 
 - If someone says their code was broken for a couple of days while they are refactoring, you can be pretty sure they were not refactoring.
+- The whole purpose of refactoring is to make us program faster, producing more value with less effort.
